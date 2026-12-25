@@ -26,6 +26,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('news_response/', views.news_view),
     path('about_me/', views.about_me_view),
+    path('news_list/', views.news_list_view),
+    path('news_list/<int:id>/', views.news_detail_view),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

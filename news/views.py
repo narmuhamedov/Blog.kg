@@ -1,5 +1,22 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponse
+
+from news.models import News
+
+def news_list_view(request):
+    news = News.objects.all().order_by('-id')
+    return render(request, 'news.html', {'news': news})
+
+def news_detail_view(request, id):
+    news_id = get_object_or_404(News, id=id)
+    return render(request, 'news_detail.html', {'news_id': news_id})
+
+
+
+
+
+
+
 
 # Create your views here.
 

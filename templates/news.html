@@ -1,0 +1,13 @@
+<ul>
+    {% for i in news %}
+
+    <li>
+        <h1>{{ i.title }}</h1>
+        <img src="{{ i.image_1.url }}" alt="{{ i.title }}" width="300" height="300">
+        <p>{{ i.created_at }}</p>
+        <a href="/news_list/{{ i.id }}/">Подробнее</a>
+    </li>
+
+
+    {% endfor %}
+</ul>

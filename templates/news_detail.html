@@ -1,0 +1,16 @@
+<h1>{{ news_id.title }}</h1>
+<img src="{{ news_id.image_1.url }}" alt="news_id.title" width="300" height="300">
+{% if news_id.image_2  %}
+    <img src="{{ news_id.image_2.url }}" alt="news_id.title" width="300" height="300">
+{% else %}
+    <p>Второй картинки нет!</p>
+{% endif %}
+
+<p>{{ news_id.category_news }}</p>
+<p>{{ news_id.author }}</p>
+
+<p><strong>
+    {{ news_id.description }}
+</strong></p>
+
+<p>{{ news_id.created_at }}</p>
